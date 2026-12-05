@@ -1813,14 +1813,29 @@ function initWebShowcaseInteractive() {
   cards.forEach(card => {
     const liveBtn = card.querySelector('.web-btn-simulator');
     const viewport = card.querySelector('.web-browser-viewport');
+    const previewImg = card.querySelector('.web-preview-img');
     const liveIndicator = card.querySelector('.web-live-indicator');
     const url = card.getAttribute('data-live-url');
+
+    const syncScrollDistance = () => {
+      if (!viewport || !previewImg) return;
+      const dist = Math.min(0, viewport.clientHeight - previewImg.offsetHeight);
+      previewImg.style.setProperty('--scroll-dist', `${dist}px`);
+    };
+
+    if (previewImg) {
+      if (previewImg.complete) syncScrollDistance();
+      previewImg.addEventListener('load', syncScrollDistance);
+      card.addEventListener('mouseenter', syncScrollDistance);
+      window.addEventListener('resize', syncScrollDistance, { passive: true });
+    }
 
     // 1. Mobile touch / click toggle to trigger smooth scroll animation
     if (viewport) {
       viewport.addEventListener('click', (e) => {
         // If clicking overlay zoom button or inside simulator, let those handle it
         if (e.target.closest('.web-viewport-overlay') || card.classList.contains('simulator-active')) return;
+        syncScrollDistance();
         card.classList.toggle('is-scrolling');
       });
     }
