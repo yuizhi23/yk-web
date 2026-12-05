@@ -17,7 +17,7 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=9.0">
+  <link rel="stylesheet" href="style.css?v=10.0">
   <link rel="icon" href="assets/chibi_yukie.svg" type="image/svg+xml">
 </head>
 
@@ -1469,14 +1469,100 @@
        ========================================================================== -->
   <section id="projects">
     <div class="container">
-      <div style="text-align: center; margin-bottom: 2.5rem;">
+      <div style="text-align: center; margin-bottom: 2rem;">
         <div class="section-badge-pill">REPOSITORIES</div>
         <h2 class="section-title">19 Academic & Software Projects</h2>
         <p class="section-subtitle">Comprehensive machine learning, big data, recommender systems, network benchmarks, digital forensics, and fullstack software engineering works.</p>
-        <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
-          <a href="https://github.com/yuizhi23" target="_blank" rel="noopener" class="jelly-btn" style="padding: 0.38rem 1.15rem; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.45rem;">
-            <span>Explore GitHub (@yuizhi23) ↗</span>
-          </a>
+      </div>
+
+      <!-- Aesthetic GitHub Dossier & Featured Repo Visual Previews -->
+      <div class="gh-showcase-wrap">
+        <div class="gh-profile-card">
+          <div class="gh-profile-top">
+            <div class="gh-profile-ident">
+              <img src="assets/GitHub-Preview/github-avatar.webp" alt="Yukie GitHub Avatar" class="gh-avatar-img" loading="lazy" decoding="async">
+              <div class="gh-ident-text">
+                <div class="gh-handle-row">
+                  <span class="gh-display-name">yk.</span>
+                  <span class="gh-username-pill">@yuizhi23</span>
+                  <span class="gh-repo-count-pill">15 PUBLIC REPOS</span>
+                </div>
+                <p class="gh-bio-text">Informatics student @ Telkom University. Exploring AI, clean architecture, and pixel-perfect UI. Code. Design. Storytelling. Repeat.</p>
+              </div>
+            </div>
+            <a href="https://github.com/yuizhi23" target="_blank" rel="noopener" class="jelly-btn gh-profile-cta">
+              <span>Open GitHub (@yuizhi23) ↗</span>
+            </a>
+          </div>
+          <div class="gh-contrib-box">
+            <div class="gh-contrib-label">
+              <span>● LIVE CONTRIBUTION GRAPH</span>
+              <span>github.com/yuizhi23</span>
+            </div>
+            <img src="https://ghchart.rshah.org/dc2626/yuizhi23" alt="GitHub Contribution Chart for yuizhi23" class="gh-contrib-chart" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'">
+          </div>
+        </div>
+
+        <div class="gh-repos-preview-grid">
+          <!-- Repo 1: Big Data Karhutla PySpark -->
+          <div class="gh-repo-preview-card">
+            <div class="gh-repo-bar">
+              <span class="gh-repo-slug">yuizhi23/bigdata-karhutla-pyspark</span>
+              <span class="gh-lang-badge lang-jupyter">PYSPARK</span>
+            </div>
+            <div class="gh-repo-thumb" data-zoom-src="assets/GitHub-Preview/karhutla-map.webp" data-zoom-cap="NASA FIRMS VIIRS 375m Spatial Hotspot Density Map — Big Data Analytics with PySpark">
+              <img src="assets/GitHub-Preview/karhutla-map.webp" alt="Indonesia Wildfire Hotspot Spatial Density Map" loading="lazy" decoding="async">
+              <span class="gh-zoom-chip">🔍 Preview Output</span>
+            </div>
+            <div class="gh-repo-body">
+              <h3 class="gh-repo-title">Indonesia Wildfire Hotspot Analytics</h3>
+              <p class="gh-repo-desc">End-to-end PySpark pipeline analyzing 3.6M+ NASA FIRMS satellite hotspot records for wildfire patrol prioritization.</p>
+              <div class="gh-repo-footer">
+                <span class="gh-metric-pill">3.6M+ Rows • VIIRS</span>
+                <a href="https://github.com/yuizhi23/bigdata-karhutla-pyspark" target="_blank" rel="noopener" class="gh-open-btn">GitHub ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Repo 2: Knowledge-Based Laptop Recommender -->
+          <div class="gh-repo-preview-card">
+            <div class="gh-repo-bar">
+              <span class="gh-repo-slug">yuizhi23/tubes2-sistem-rekomendasi-laptop</span>
+              <span class="gh-lang-badge lang-python">PYTHON</span>
+            </div>
+            <div class="gh-repo-thumb" data-zoom-src="assets/GitHub-Preview/laptop-ontology.webp" data-zoom-cap="Knowledge-Based Laptop Recommender Ontology Diagram (subClassOf, cocokDengan, MAUT)">
+              <img src="assets/GitHub-Preview/laptop-ontology.webp" alt="Laptop Recommender Ontology Diagram" loading="lazy" decoding="async">
+              <span class="gh-zoom-chip">🔍 Preview Diagram</span>
+            </div>
+            <div class="gh-repo-body">
+              <h3 class="gh-repo-title">Knowledge-Based Laptop RecSys</h3>
+              <p class="gh-repo-desc">Pure Python recommender combining domain ontology, IF-THEN constraints, MAUT scoring (0–100), and relaxation.</p>
+              <div class="gh-repo-footer">
+                <span class="gh-metric-pill">Ontology • MAUT</span>
+                <a href="https://github.com/yuizhi23/tubes2-sistem-rekomendasi-laptop" target="_blank" rel="noopener" class="gh-open-btn">GitHub ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Repo 3: Hybrid Movie Recommender -->
+          <div class="gh-repo-preview-card">
+            <div class="gh-repo-bar">
+              <span class="gh-repo-slug">yuizhi23/sistem-rekomendasi-kelompok-7</span>
+              <span class="gh-lang-badge lang-recsys">RECSYS</span>
+            </div>
+            <div class="gh-repo-thumb" data-zoom-src="assets/GitHub-Preview/movielens-repo.webp" data-zoom-cap="MovieLens Collaborative Filtering & Matrix Factorization Repository">
+              <img src="assets/GitHub-Preview/movielens-repo.webp" alt="MovieLens Recommender GitHub Repository Preview" loading="lazy" decoding="async">
+              <span class="gh-zoom-chip">🔍 Preview Repo</span>
+            </div>
+            <div class="gh-repo-body">
+              <h3 class="gh-repo-title">CF & Matrix Factorization RecSys</h3>
+              <p class="gh-repo-desc">UB-CF, IB-CF, and Matrix Factorization models evaluated on MovieLens (100k+ ratings) via RMSE & NDCG@10.</p>
+              <div class="gh-repo-footer">
+                <span class="gh-metric-pill">100k+ Ratings</span>
+                <a href="https://github.com/yuizhi23/sistem-rekomendasi-kelompok-7" target="_blank" rel="noopener" class="gh-open-btn">GitHub ↗</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
