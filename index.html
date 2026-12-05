@@ -17,7 +17,7 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=10.0">
+  <link rel="stylesheet" href="style.css?v=11.0">
   <link rel="icon" href="assets/chibi_yukie.svg" type="image/svg+xml">
 </head>
 
@@ -60,6 +60,7 @@
         <li><a href="#content-creator" class="nav-link-btn">Reels</a></li>
         <li><a href="#web-showcase" class="nav-link-btn">Web Apps</a></li>
         <li><a href="#projects" class="nav-link-btn">Projects</a></li>
+        <li><a href="#publications" class="nav-link-btn">Papers</a></li>
         <li><a href="#designs" class="nav-link-btn">Designs</a></li>
         <li><a href="#gallery" class="nav-link-btn">Gallery</a></li>
         <li><a href="#contact" class="nav-link-btn">Contact</a></li>
@@ -114,6 +115,10 @@
         <span class="sidebar-link-badge" style="background: #facc15; color: #000;">LIVE</span>
       </a>
       <a href="#projects" class="sidebar-link"><span>Academic Projects</span></a>
+      <a href="#publications" class="sidebar-link highlight-link" style="background: rgba(220, 38, 38, 0.12); border-left: 3px solid #dc2626;">
+        <span>Research Papers & Publications</span>
+        <span class="sidebar-link-badge">PDF</span>
+      </a>
       <a href="#designs" class="sidebar-link highlight-link">
         <span>Visual & Graphic Designs</span>
         <span class="sidebar-link-badge">NEW</span>
@@ -1862,6 +1867,95 @@
   </section>
 
   <!-- ==========================================================================
+       RESEARCH PAPERS & ACADEMIC PUBLICATIONS (WITH INTERACTIVE PREVIEW)
+       ========================================================================== -->
+  <section id="publications" class="pub-showcase-section">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 2.25rem;">
+        <div class="section-badge-pill">PAPERS &amp; EDITORIAL</div>
+        <h2 class="section-title">Research &amp; Publications</h2>
+        <p class="section-subtitle">Peer-style IEEE research manuscripts and student affairs editorial studies authored by Yukie Ramadhani Kiyoshi.</p>
+      </div>
+
+      <div class="pub-showcase-grid">
+        <!-- 1. IEEE Research Paper -->
+        <article class="pub-card">
+          <div class="pub-card-header">
+            <span class="pub-type-badge badge-ieee">IEEE PAPER • 7 PAGES</span>
+            <span class="pub-year-tag">2026</span>
+          </div>
+
+          <div class="pub-preview-box" data-zoom-src="assets/Publications/paper-page1.webp" data-zoom-cap="Multimodal Cyberbullying Detection on Platform X Using IndoBART v2, Word2Vec, and ViT-B/16 (Page 1 Preview)">
+            <img src="assets/Publications/paper-page1.webp" alt="IEEE Research Paper Page 1 Preview" loading="lazy" decoding="async" class="pub-preview-img">
+            <span class="pub-zoom-pill">🔍 Zoom Page 1</span>
+          </div>
+
+          <div class="pub-card-body">
+            <h3 class="pub-title">Multimodal Cyberbullying Detection on Platform X</h3>
+            <div class="pub-authors">1st Author: Yukie Ramadhani Kiyoshi • 2nd: Erwin Budi Setiawan (Telkom University)</div>
+            <p class="pub-abstract">
+              Trimodal early-fusion architecture combining IndoBART v2 (768-d), locally trained Word2Vec Skip-Gram slang embeddings (300-d), and Vision Transformer ViT-B/16 (768-d) classified by a Gated Residual MLP on 62,143 Indonesian tweet–image pairs (81.44% accuracy, 81.06% F1).
+            </p>
+            <div class="pub-metrics-row">
+              <span class="pub-metric-pill">81.44% Acc</span>
+              <span class="pub-metric-pill">81.06% F1</span>
+              <span class="pub-metric-pill">62,143 Pairs</span>
+              <span class="pub-metric-pill">McNemar p=0.043</span>
+            </div>
+            <div class="pub-actions-row">
+              <a href="assets/Publications/Multimodal_Cyberbullying_Detection_Yukie.pdf" target="_blank" rel="noopener" class="jelly-btn pub-btn-primary">
+                <span>Read Full Paper (PDF) ↗</span>
+              </a>
+              <button class="pub-btn-secondary" data-zoom-src="assets/Publications/paper-page1.webp" data-zoom-cap="Multimodal Cyberbullying Detection on Platform X Using IndoBART v2, Word2Vec, and ViT-B/16 (Page 1 Preview)">
+                <span>Zoom 🔍</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Mini Resonansif Editorial Study (7-Slide Interactive Previewer) -->
+        <article class="pub-card" id="miniResonansifCard">
+          <div class="pub-card-header">
+            <span class="pub-type-badge badge-editorial">KAJIAN • 7 SLIDES</span>
+            <span class="pub-year-tag">HIMA IF 2025</span>
+          </div>
+
+          <div class="pub-preview-box pub-slide-viewport" id="miniResonansifZoom" data-zoom-src="assets/Publications/mini-resonansif-1.webp" data-zoom-cap="Mini Resonansif HIMA IF 2025 (Slide 1/7): Dampak Kecerdasan Buatan terhadap Etika & Budaya Akademik Mahasiswa Indonesia">
+            <img src="assets/Publications/mini-resonansif-1.webp" alt="Mini Resonansif AI Ethics Study Slide 1" loading="lazy" decoding="async" class="pub-preview-img" id="miniResonansifImg">
+            <div class="pub-slide-controls" onclick="event.stopPropagation()">
+              <button type="button" class="pub-slide-nav" id="miniSlidePrev" aria-label="Previous slide">◀</button>
+              <span class="pub-slide-counter" id="miniSlideCounter">1 / 7</span>
+              <button type="button" class="pub-slide-nav" id="miniSlideNext" aria-label="Next slide">▶</button>
+            </div>
+            <span class="pub-zoom-pill">🔍 Zoom Slide</span>
+          </div>
+
+          <div class="pub-card-body">
+            <h3 class="pub-title">AI Impact on Student Academic Ethics &amp; Culture</h3>
+            <div class="pub-authors">Author: Yukie Ramadhani Kiyoshi — Head of Student Affairs (KMS), Kabinet Katalis</div>
+            <p class="pub-abstract">
+              Mini Resonansif policy &amp; ethics study dissecting the +340% surge in AI adoption among Indonesian university students, balancing learning personalization against academic integrity risks.
+            </p>
+            <div class="pub-metrics-row">
+              <span class="pub-metric-pill">AI Ethics</span>
+              <span class="pub-metric-pill">HIMA IF KMS</span>
+              <span class="pub-metric-pill">7 Editorial Slides</span>
+            </div>
+            <div class="pub-actions-row">
+              <button type="button" class="jelly-btn pub-btn-primary" id="miniSlideNextAction">
+                <span>Next Slide ▶</span>
+              </button>
+              <button type="button" class="pub-btn-secondary" id="miniSlideZoomBtn" data-zoom-src="assets/Publications/mini-resonansif-1.webp" data-zoom-cap="Mini Resonansif HIMA IF 2025 (Slide 1/7): Dampak Kecerdasan Buatan terhadap Etika & Budaya Akademik Mahasiswa Indonesia">
+                <span>Zoom Slide 🔍</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
        GRAPHIC & VISUAL DESIGN SHOWCASE (7 INTERACTIVE WORKS)
        ========================================================================== -->
   <section id="designs">
@@ -3407,7 +3501,7 @@
   </button>
 
   <!-- Scripts -->
-  <script src="script.js?v=5.0"></script>
+  <script src="script.js?v=6.0"></script>
 </body>
 
 </html>

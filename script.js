@@ -37,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDesignShowcase();
   initContentCreatorReels();
   initWebShowcaseInteractive();
+  initPublicationsSlider();
 });
 
 /* ==========================================================================
@@ -1884,6 +1885,58 @@ function initWebShowcaseInteractive() {
         }
       });
     }
+  });
+}
+
+/* ==========================================================================
+   21. PUBLICATIONS & MINI RESONANSIF 7-SLIDE INTERACTIVE VIEWER
+   ========================================================================== */
+function initPublicationsSlider() {
+  const imgEl = document.getElementById('miniResonansifImg');
+  const zoomBox = document.getElementById('miniResonansifZoom');
+  const zoomBtn = document.getElementById('miniSlideZoomBtn');
+  const counterEl = document.getElementById('miniSlideCounter');
+  const prevBtn = document.getElementById('miniSlidePrev');
+  const nextBtn = document.getElementById('miniSlideNext');
+  const nextActionBtn = document.getElementById('miniSlideNextAction');
+
+  if (!imgEl || !counterEl) return;
+
+  const totalSlides = 7;
+  let current = 1;
+
+  const updateSlide = (idx) => {
+    current = ((idx - 1 + totalSlides) % totalSlides) + 1;
+    const src = `assets/Publications/mini-resonansif-${current}.webp`;
+    const cap = `Mini Resonansif HIMA IF 2025 (Slide ${current}/${totalSlides}): Dampak Kecerdasan Buatan terhadap Etika & Budaya Akademik Mahasiswa Indonesia`;
+    imgEl.src = src;
+    imgEl.alt = `Mini Resonansif AI Ethics Study Slide ${current}`;
+    counterEl.textContent = `${current} / ${totalSlides}`;
+    if (zoomBox) {
+      zoomBox.setAttribute('data-zoom-src', src);
+      zoomBox.setAttribute('data-zoom-cap', cap);
+    }
+    if (zoomBtn) {
+      zoomBtn.setAttribute('data-zoom-src', src);
+      zoomBtn.setAttribute('data-zoom-cap', cap);
+    }
+  };
+
+  if (prevBtn) prevBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    updateSlide(current - 1);
+    if (typeof sfxClick === 'function') sfxClick();
+  });
+
+  if (nextBtn) nextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    updateSlide(current + 1);
+    if (typeof sfxClick === 'function') sfxClick();
+  });
+
+  if (nextActionBtn) nextActionBtn.addEventListener('click', () => {
+    updateSlide(current + 1);
+    if (typeof sfxPop === 'function') sfxPop();
   });
 }
 
