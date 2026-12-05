@@ -2368,6 +2368,35 @@ section {
   font-weight: 700;
 }
 
+.proj-repo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.85rem;
+  padding: 0.38rem 0.8rem;
+  background: #dc2626;
+  color: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0px #000000;
+  font-family: var(--font-display, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  align-self: flex-start;
+}
+
+.proj-repo-btn:hover {
+  background: #000000;
+  color: #ffffff;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #000000;
+}
+
 .qr-full-banner {
   background: linear-gradient(180deg, #1c1c28 0%, #111118 100%);
   border: 2px solid #383848;
@@ -4502,6 +4531,13 @@ footer {
   .proj-tag-item {
     font-size: 0.58rem !important;
     padding: 1px 3px !important;
+  }
+  .proj-repo-btn {
+    margin-top: 0.45rem !important;
+    padding: 0.22rem 0.45rem !important;
+    font-size: 0.58rem !important;
+    border-width: 1.5px !important;
+    box-shadow: 2px 2px 0px #000 !important;
   }
 
   .exp-role-title {
