@@ -132,12 +132,24 @@ body {
   background: 
     radial-gradient(circle at 50% 12%, #cf1d26 0%, #b2141c 45%, #880e14 85%, #58080c 100%);
   background-color: #a81319;
-  background-attachment: fixed;
+  background-attachment: scroll;
   color: #000000;
   line-height: 1.55;
   overflow-x: hidden;
   max-width: 100vw;
   position: relative;
+}
+
+/* Global GPU & Scroll Performance: skip rendering offscreen sections on both Laptop & Mobile */
+#education,
+#projects,
+#publications,
+#designs,
+#gallery,
+#certificates,
+#skills {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
 }
 
 /* ── MOBILE PERFORMANCE: disable fixed background ── */
@@ -159,9 +171,11 @@ body {
   background-size: 5px 5px, 14px 14px, 28px 28px;
   background-position: 0 0;
   background-repeat: repeat;
-  opacity: 0.6;
+  opacity: 0.55;
   pointer-events: none;
   z-index: 0;
+  will-change: transform;
+  contain: strict;
 }
 
 /* ══════════════════════════════════════════════════
@@ -5852,8 +5866,7 @@ footer {
   justify-content: center;
   font-size: 0.85rem;
   cursor: pointer;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: none;
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
@@ -5886,7 +5899,6 @@ footer {
   justify-content: center;
   color: #fff;
   font-size: 1.4rem;
-  backdrop-filter: blur(4px);
   box-shadow: 0 4px 12px rgba(0,0,0,0.5);
   padding-left: 4px; /* optical center */
 }
@@ -6133,12 +6145,12 @@ footer {
   object-position: top center;
   transform: translateY(0);
   transition: transform 6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  will-change: transform;
 }
 
 /* Hover or is-scrolling: smoothly pan from top to bottom of website! */
 .web-browser-card:hover .web-preview-img,
 .web-browser-card.is-scrolling .web-preview-img {
+  will-change: transform;
   transform: translateY(var(--scroll-dist, -35%));
   transition: transform 6.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -6165,8 +6177,7 @@ footer {
   position: absolute;
   bottom: 10px;
   left: 10px;
-  background: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.86);
   color: #facc15;
   border: 1px solid rgba(250, 204, 21, 0.45);
   border-radius: 20px;
@@ -6784,8 +6795,11 @@ footer {
 
 .gh-repos-preview-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  max-width: 860px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 .gh-repo-preview-card {
@@ -6836,6 +6850,7 @@ footer {
 .gh-lang-badge.lang-jupyter { background: #fb923c; color: #000000; }
 .gh-lang-badge.lang-python { background: #38bdf8; color: #000000; }
 .gh-lang-badge.lang-recsys { background: #a78bfa; color: #000000; }
+.gh-lang-badge.lang-forensics { background: #f43f5e; color: #ffffff; }
 
 .gh-repo-thumb {
   position: relative;
