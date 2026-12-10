@@ -1745,6 +1745,8 @@ function initContentCreatorReels() {
     v.closest('.reel-card')?.classList.remove('is-playing');
   }
 
+  const isMobileDevice = window.innerWidth <= 768 || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+
   // Pre-configure all videos as muted initially
   allReelVideos.forEach(v => {
     v.muted = true;
@@ -1760,8 +1762,38 @@ function initContentCreatorReels() {
     });
   });
 
-  // Strict IntersectionObserver: ONLY play video when it is currently visible in viewport.
-  // Immediately pause when it scrolls off-screen to save 100% GPU/CPU on mobile!
+  // On mobile: avoid decoding 6 simultaneous video streams while scrolling (major lag saver).
+  // Tap any reel card to play/pause that single reel; scrolling off-screen pauses it automatically.
+  if (isMobileDevice) {
+    reelCards.forEach(card => {
+      const v = card.querySelector('.reel-video');
+      if (!v) return;
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        if (v.paused) {
+          allReelVideos.forEach(other => {
+            if (other !== v) pauseVideo(other);
+          });
+          safePlayVideo(v);
+        } else {
+          pauseVideo(v);
+        }
+      });
+    });
+
+    const mobileObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) {
+          const v = entry.target.querySelector('.reel-video');
+          if (v) pauseVideo(v);
+        }
+      });
+    }, { threshold: 0 });
+    reelCards.forEach(card => mobileObserver.observe(card));
+    return;
+  }
+
+  // Desktop: IntersectionObserver autoplays visible reels and pauses offscreen ones
   const videoObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       const card = entry.target;

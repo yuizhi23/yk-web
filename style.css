@@ -219,6 +219,31 @@ body {
     filter: none !important;
   }
 
+  /* Mobile GPU Saver: disable expensive per-frame backdrop-filter blurs & idle SVG bob */
+  #navbar,
+  .sidebar-drawer,
+  .modal-backdrop,
+  .design-modal-backdrop,
+  #lightboxModal {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  #catG,
+  #catSh {
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  .web-browser-card,
+  .gh-repo-preview-card,
+  .pub-card,
+  .polaroid-card,
+  .design-card,
+  .proj-folder-card {
+    transition: none !important;
+  }
+
   /* GPU & Scrolling Booster: content-visibility allows offscreen sections to skip rendering */
   #certificates,
   #gallery,
@@ -6315,6 +6340,7 @@ footer {
 .web-corner-badge.badge-green { background: #00aa13; color: #ffffff; }
 .web-corner-badge.badge-rose { background: #fda4af; color: #000; }
 .web-corner-badge.badge-teal { background: #2dd4bf; color: #000; }
+.web-corner-badge.badge-red { background: #ef4444; color: #ffffff; }
 
 /* Content Body */
 .web-card-content {
