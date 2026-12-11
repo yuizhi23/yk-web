@@ -1143,8 +1143,9 @@ section {
 .punk-cutout-collage-wrap,
 .punk-visual-frame-wrapper {
   position: relative;
-  max-width: 490px;
+  max-width: 340px;
   width: 100%;
+  margin: 0 auto;
 }
 
 /* White Aerosol Stencil Glow Behind Cutout */
@@ -1175,7 +1176,9 @@ section {
 
 .punk-cutout-img {
   width: 100%;
+  max-height: 540px;
   height: auto;
+  object-fit: contain;
   display: block;
 }
 
