@@ -1164,13 +1164,17 @@ section {
   position: relative;
   z-index: 2;
   transform: rotate(2deg);
-  filter: drop-shadow(14px 20px 28px rgba(0, 0, 0, 0.85));
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+  border: 3.5px solid #000000;
+  outline: 4px solid var(--punk-paper);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 10px 14px 24px rgba(0, 0, 0, 0.78);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
 }
 
 .punk-cutout-photo-frame:hover {
   transform: rotate(0deg) scale(1.02);
-  filter: drop-shadow(18px 26px 36px rgba(0, 0, 0, 0.95));
+  box-shadow: 14px 20px 32px rgba(0, 0, 0, 0.9);
 }
 
 .punk-cutout-img {
