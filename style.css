@@ -6344,6 +6344,8 @@ footer {
 .web-corner-badge.badge-rose { background: #fda4af; color: #000; }
 .web-corner-badge.badge-teal { background: #2dd4bf; color: #000; }
 .web-corner-badge.badge-red { background: #ef4444; color: #ffffff; }
+.web-corner-badge.badge-indigo { background: #6366f1; color: #ffffff; }
+.web-corner-badge.badge-emerald { background: #10b981; color: #000000; }
 
 /* Content Body */
 .web-card-content {
