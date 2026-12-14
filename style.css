@@ -142,6 +142,7 @@ body {
 
 /* Global GPU & Scroll Performance: skip rendering offscreen sections on both Laptop & Mobile */
 #education,
+#web-showcase,
 #projects,
 #publications,
 #designs,
