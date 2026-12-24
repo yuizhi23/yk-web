@@ -2440,6 +2440,12 @@ section {
   box-shadow: 5px 5px 0px #000000;
 }
 
+.proj-actions-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
 .qr-full-banner {
   background: linear-gradient(180deg, #1c1c28 0%, #111118 100%);
   border: 2px solid #383848;
@@ -6834,6 +6840,13 @@ footer {
   width: 100%;
 }
 
+.gh-repos-preview-grid .gh-repo-preview-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: calc(50% - 0.55rem);
+  justify-self: center;
+}
+
 .gh-repo-preview-card {
   background: #111018;
   border: 2.5px solid #000000;
@@ -6883,6 +6896,7 @@ footer {
 .gh-lang-badge.lang-python { background: #38bdf8; color: #000000; }
 .gh-lang-badge.lang-recsys { background: #a78bfa; color: #000000; }
 .gh-lang-badge.lang-forensics { background: #f43f5e; color: #ffffff; }
+.gh-lang-badge.lang-devops { background: #22d3ee; color: #000000; }
 
 .gh-repo-thumb {
   position: relative;
